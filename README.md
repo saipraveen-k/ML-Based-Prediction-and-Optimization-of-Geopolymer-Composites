@@ -1,5 +1,7 @@
 # Sustainable Geopolymer AI Intelligence Platform
 
+![Demo](docs/demo.gif)
+
 ## 🏗️ AI-Assisted Prediction & Optimization of Sustainable Geopolymer Composites
 
 A state-of-the-art, end-to-end Machine Learning intelligence platform and research dashboard for predicting the compressive strength of sustainable geopolymer concrete/composites. Integrated with **SHAP Explainable AI (XAI)**, **10-Fold Cross-Validation**, and **100-Trial Monte Carlo Simulations**.
