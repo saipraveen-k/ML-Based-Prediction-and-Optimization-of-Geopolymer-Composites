@@ -1,0 +1,2 @@
+# Generated model reports (SHAP plots and similar): exclude from language stats
+outputs/** linguist-generated
