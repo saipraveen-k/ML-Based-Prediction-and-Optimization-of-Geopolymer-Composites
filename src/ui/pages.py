@@ -223,7 +223,7 @@ def render_prediction_studio_page(df, models, scaler, demo_mode=False):
             horizontal=True
         )
         
-    predict_btn = st.button("Predict Strength →", type="primary", use_container_width=True)
+    predict_btn = st.button("Predict Strength →", type="primary", width='stretch')
     
     if predict_btn or selected_preset != "Custom Mix":
         # Raw input -> Strict feature ordering
@@ -265,7 +265,7 @@ def render_prediction_studio_page(df, models, scaler, demo_mode=False):
         
         col_res1, col_res2 = st.columns([1, 1.2])
         with col_res1:
-            st.dataframe(deduplicate_columns(comp_df), use_container_width=True, hide_index=True)
+            st.dataframe(deduplicate_columns(comp_df), width='stretch', hide_index=True)
         with col_res2:
             fig_comp = plot_model_comparison_bar(comp_df)
             st.pyplot(fig_comp)
@@ -399,7 +399,7 @@ def render_data_explorer_page(df):
         
     with tab2:
         st.markdown("##### Experimental Dataset Preview (812 Samples)")
-        st.dataframe(deduplicate_columns(df.head(100)), use_container_width=True, height=400)
+        st.dataframe(deduplicate_columns(df.head(100)), width='stretch', height=400)
         st.caption("Displaying top 100 rows for performance optimization.")
         
     with tab3:
@@ -435,7 +435,7 @@ def render_model_intelligence_page(df, models, scaler):
         # Format metric headers for clean display
         disp_df = metrics_df.copy()
         disp_df.columns = [get_metric_display_name(c) for c in disp_df.columns]
-        st.dataframe(deduplicate_columns(disp_df), use_container_width=True, hide_index=True)
+        st.dataframe(deduplicate_columns(disp_df), width='stretch', hide_index=True)
         
         st.markdown("<div style='margin-top: 1.5rem;'></div>", unsafe_allow_html=True)
         
@@ -487,13 +487,13 @@ def render_model_intelligence_page(df, models, scaler):
     with col_g1:
         if graph_files:
             graph_files.sort()
-            st.image(graph_files[-1], caption=f"Prediction Accuracy ({selected_eval_model})", use_column_width=True)
+            st.image(graph_files[-1], caption=f"Prediction Accuracy ({selected_eval_model})", width='stretch')
         else:
             st.info(f"Actual vs Predicted chart for {selected_eval_model} is currently unavailable.")
     with col_g2:
         if res_files:
             res_files.sort()
-            st.image(res_files[-1], caption=f"Residual Error ({selected_eval_model})", use_column_width=True)
+            st.image(res_files[-1], caption=f"Residual Error ({selected_eval_model})", width='stretch')
         else:
             st.info(f"Residual analysis chart for {selected_eval_model} is currently unavailable.")
 
@@ -515,7 +515,7 @@ def render_validation_page():
         mc_r2_img = glob.glob('outputs/graphs/monte_carlo_pdf_r2_scores_XGBoost_*.png')
         if mc_r2_img:
             mc_r2_img.sort()
-            st.image(mc_r2_img[-1], caption="Probability Density Function (PDF) of XGBoost R² across 100 random splits", use_column_width=True)
+            st.image(mc_r2_img[-1], caption="Probability Density Function (PDF) of XGBoost R² across 100 random splits", width='stretch')
         else:
             st.info("Monte Carlo PDF visualization is currently unavailable.")
             
@@ -535,16 +535,16 @@ def render_validation_page():
         
         cv_df = load_cv_summary()
         if cv_df is not None:
-            st.dataframe(deduplicate_columns(cv_df), use_container_width=True, hide_index=True)
+            st.dataframe(deduplicate_columns(cv_df), width='stretch', hide_index=True)
             
         master_cv_img = 'outputs/cross_validation/model_comparison.png'
         if os.path.exists(master_cv_img):
-            st.image(master_cv_img, caption="10-Fold Cross-Validation Metric Distribution", use_column_width=True)
+            st.image(master_cv_img, caption="10-Fold Cross-Validation Metric Distribution", width='stretch')
             
     with tab3:
         comp_df = load_cv_comparison()
         if comp_df is not None:
-            st.dataframe(deduplicate_columns(comp_df), use_container_width=True, hide_index=True)
+            st.dataframe(deduplicate_columns(comp_df), width='stretch', hide_index=True)
 
 
 # ==========================================
@@ -563,7 +563,7 @@ def render_explainable_ai_page(df, models, scaler):
     
     with col_s1:
         if os.path.exists('outputs/shap/shap_beeswarm.png'):
-            st.image('outputs/shap/shap_beeswarm.png', caption="SHAP Beeswarm: Feature Value (red=high, blue=low) vs SHAP Impact (MPa)", use_column_width=True)
+            st.image('outputs/shap/shap_beeswarm.png', caption="SHAP Beeswarm: Feature Value (red=high, blue=low) vs SHAP Impact (MPa)", width='stretch')
         else:
             st.info("Global SHAP Beeswarm plot is currently unavailable.")
             
@@ -590,7 +590,7 @@ def render_explainable_ai_page(df, models, scaler):
         if dep_images:
             dep_images.sort()
             for img_path in dep_images:
-                st.image(img_path, caption=os.path.basename(img_path), use_column_width=True)
+                st.image(img_path, caption=os.path.basename(img_path), width='stretch')
         else:
             st.info("Feature dependence plots are currently unavailable.")
                 
