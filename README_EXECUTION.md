@@ -503,7 +503,7 @@ For additional support:
 
 Before running the project, ensure:
 
-- [ ] Python 3.8+ is installed
+- [ ] Python 3.11+ is installed
 - [ ] Virtual environment is created and activated
 - [ ] All dependencies are installed (`pip install -r requirements.txt`)
 - [ ] Dataset is placed in `data/dataset.csv`

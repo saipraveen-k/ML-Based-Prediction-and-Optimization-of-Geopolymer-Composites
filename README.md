@@ -121,7 +121,7 @@ Uses cooperative game theory (`shap.TreeExplainer`) to break black-box ML predic
 ## 🚀 Installation Guide
 
 ### Prerequisites
-- Python 3.8 to 3.10
+- Python 3.11
 - Git
 
 ### Step 1: Clone Repository
